@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        // Fungsi untuk menampilkan error yang floating di tengah
+        function showErrorMessage(message) {
+            var errorBox = document.createElement("div");
+            errorBox.classList.add("error");
+            errorBox.innerText = message;
+
+            // Menambahkan error message ke body
+            document.body.appendChild(errorBox);
+
+            // Menghilangkan error message setelah 3 detik
+            setTimeout(function() {
+                errorBox.style.opacity = 0;  // Menambahkan efek memudar
+                setTimeout(function() {
+                    document.body.removeChild(errorBox);  // Menghapus elemen setelah memudar
+                }, 500); // Waktu untuk transisi memudar (0.5 detik)
+            }, 3000); // Waktu sebelum mulai menghilang (3 detik)
+        }
+
+        // Memeriksa jika ada error untuk ditampilkan dari template Flask
+        {% if error %}
+        window.onload = function() {
+            showErrorMessage("{{ error }} Please try again");
+        }
+        {% endif %}
+    </script>
+</head>
+<body>
+    <!-- Header GUDANGKU di pojok kiri -->
+    <div class="header">
+        <h1>GUDANGKU</h1>
+    </div>
+
+    <div class="container">
+        <!-- Kolom Kiri: Form Login -->
+        <div class="login-box">
+            <h2>Login</h2>
+            <form method="POST">
+                <label for="username">Username:</label>
+                <input type="text" name="username" id="username" placeholder="Enter your username" required>
+
+                <label for="password">Password:</label>
+                <input type="password" name="password" id="password" placeholder="Enter your password" required>
+
+                <button type="submit">Login</button>
+                <p><a href="#">Forgot password?</a></p>
+            </form>
+        </div>
+
+        <!-- Kolom Kanan: Gambar -->
+        <div class="image-box">
+            <img src="{{ url_for('static', filename='warehouse-factory-janatorial-services.webp') }}" alt="Warehouse Image">
+        </div>
+    </div>
+</body>
+</html>
